@@ -1,0 +1,111 @@
+Following are the week-wise logs of Dubai lectures.
+#### Week 01 
+- Game of Life
+	- Explaining the rules 
+	- Implementation of cells/grids
+	- Calculating liveness/deadness
+	- The step function 
+- Standard Prelude
+- Function Application
+#### Week 02
+- Basic Types
+- List and Tuples Types
+-  Function Types
+- Polymorphism
+- Type Classes
+- Curried Functions
+	- Binary Operators
+	- Left / Right Sections
+#### Week 03
+- List comprehensions
+	- Multiple generators
+	- Dependent generators
+	- Guards and filtering
+	- Factors and primality
+	- Zipping and pairs
+- Strings as special case
+	- Counting lowercase letters
+	- Functions from Data.Char
+	- Caesar Cipher
+- Recursive functions
+	- Basic examples
+		- Factorial
+		- Multiplication of non-negative integers
+		- Recursion involving lists
+			- `productList` and `sumList`
+			- `reverseList`
+			- `lengthList`
+			- `appen`
+	- `insertSorted`
+	- Insertion sort
+- Five steps of recursions
+	- `zipLists`
+	- `dropN`
+- Multiple recursions
+	- Fibonaci sequence
+	- Quick Sort
+- Mutual recursions
+	- `evenN` and `oddN`
+	- `evens` and `odds` positions in a list
+#### Week 04
+- Higher Order Functions
+	- Definition and basic examples
+	- Processing lists
+	- `map` and `filter`
+	- The `foldr` and `foldl` functions
+	- Composition operator
+- Binary string transmitter
+- Voting algorithms
+#### Week 05
+- Type synonyms
+	- Parametrized type synonyms
+- Data dellarations
+	- Sum types
+	- Product types
+	- Constructor arguments
+- Recursive types
+- Binary trees
+	- BST
+	- Search in BST
+	- Traversal of BT
+- Deriving instances
+- Example of tautology checker
+#### Week 06
+- Rose trees
+- Game trees
+- Permutation trees
+- Expression trees
+#### Week 07
+- Functors
+- Applicatives
+- Monads
+#### Week 08
+- Monadic Parsing
+- Parser as functions
+- Sequencing parsers
+- Making choices
+- Handling spaces
+- Arithmetic expressions
+#### Week 09
+- Interactive Programming
+	- The `world-state` model
+	- Basic actions
+	- Sequencing with `do`. Binding versus `let`
+	- Deriving line input. Deriving string output
+	- Hangman, Nim, Game of life
+- Lazy Evaluation
+	- Calling by name. Calling by value
+	- Curried functions and reductions
+	- Infinite lists
+	- Fibonacci stream
+#### Week 10
+- The countdown problem
+	- The numbers game
+	- Representing operators
+	- Applying an operator
+	- Representing and evaluating expressions
+	- Generating subsequences
+	- The brute-force solver
+	- Optimized solutions
+		- The fused solver
+		- Pruning
