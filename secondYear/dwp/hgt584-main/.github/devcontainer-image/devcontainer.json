@@ -1,0 +1,25 @@
+{
+  // Build recipe for the course image ghcr.io/uob-dbwp/template-devcontainer.
+  // Used only by .github/workflows/devcontainer-image.yml. Codespaces and
+  // VS Code use the finished image through .devcontainer/devcontainer.json.
+  // Kept outside .devcontainer/ so that VS Code and Codespaces do not offer it
+  // as a second configuration to open the repository with.
+  "name": "uob-dbwp template image (build recipe)",
+  "build": {
+    "dockerfile": "../../.devcontainer/Dockerfile",
+    "context": "../../.devcontainer"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    },
+    // SSH server: for "gh codespace ssh", "gh codespace logs" and JetBrains IDEs.
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  }
+}

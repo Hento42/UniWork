@@ -1,0 +1,155 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-conversation-heading"
+        data-cy="ConversationCreateUpdateHeading"
+        jhiTranslate="dbwpApp.conversation.home.createOrEditLabel"
+      >
+        Create or edit a Conversation
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="dbwpApp.conversation.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let titleRef = editForm.get('title')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_title" jhiTranslate="dbwpApp.conversation.title">Title</label>
+          <input type="text" class="form-control" name="title" id="field_title" data-cy="title" formControlName="title" />
+          @if (titleRef.invalid && (titleRef.dirty || titleRef.touched)) {
+            <div>
+              @if (editForm.get('title')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('title')?.errors?.minlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.minlength" [translateValues]="{ min: '1' }"
+                  >This field is required to be at least 1 characters.</small
+                >
+              }
+              @if (editForm.get('title')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '200' }"
+                  >This field cannot be longer than 200 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let startedAtRef = editForm.get('startedAt')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_startedAt" jhiTranslate="dbwpApp.conversation.startedAt">Started At</label>
+          <div class="d-flex">
+            <input
+              id="field_startedAt"
+              data-cy="startedAt"
+              type="datetime-local"
+              class="form-control"
+              name="startedAt"
+              formControlName="startedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (startedAtRef.invalid && (startedAtRef.dirty || startedAtRef.touched)) {
+            <div>
+              @if (editForm.get('startedAt')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('startedAt')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let archivedRef = editForm.get('archived')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_archived" jhiTranslate="dbwpApp.conversation.archived">Archived</label>
+          <input type="checkbox" class="form-check" name="archived" id="field_archived" data-cy="archived" formControlName="archived" />
+          @if (archivedRef.invalid && (archivedRef.dirty || archivedRef.touched)) {
+            <div>
+              @if (editForm.get('archived')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_pinned" jhiTranslate="dbwpApp.conversation.pinned">Pinned</label>
+          <input type="checkbox" class="form-check" name="pinned" id="field_pinned" data-cy="pinned" formControlName="pinned" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_model" jhiTranslate="dbwpApp.conversation.model">Model</label>
+          <select
+            class="form-control"
+            id="field_model"
+            data-cy="model"
+            name="model"
+            formControlName="model"
+            [compareWith]="compareLlmModel"
+          >
+            @if (!editForm.get('model')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (llmModelOption of llmModelsSharedCollection; track $index) {
+              <option [ngValue]="llmModelOption">{{ llmModelOption.name }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['model'])!.invalid && (editForm.get(['model'])!.dirty || editForm.get(['model'])!.touched)) {
+          <div>
+            @if (editForm.get(['model'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_owner" jhiTranslate="dbwpApp.conversation.owner">Owner</label>
+          <select class="form-control" id="field_owner" data-cy="owner" name="owner" formControlName="owner" [compareWith]="compareUser">
+            @if (!editForm.get('owner')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (userOption of usersSharedCollection; track $index) {
+              <option [ngValue]="userOption">{{ userOption.login }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['owner'])!.invalid && (editForm.get(['owner'])!.dirty || editForm.get(['owner'])!.touched)) {
+          <div>
+            @if (editForm.get(['owner'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "changelogDate": "20261124134933"
+  },
+  "applications": "*",
+  "documentation": "One turn in a thread. `sequence` keeps the turns in order.",
+  "fields": [
+    {
+      "fieldName": "sequence",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "content",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "20000"
+    },
+    {
+      "fieldName": "sentAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "role",
+      "fieldType": "MessageRole",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "USER,ASSISTANT,SYSTEM,TOOL"
+    }
+  ],
+  "name": "Message",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityField": "title",
+      "otherEntityName": "conversation",
+      "relationshipName": "conversation",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no"
+}

@@ -1,0 +1,27 @@
+{
+  "dbwpApp": {
+    "llmModel": {
+      "home": {
+        "title": "Llm Models",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "创建新 Llm Model",
+        "createOrEditLabel": "创建或编辑 Llm Model",
+        "notFound": "No Llm Models found"
+      },
+      "created": "Llm Model {{ param }} 创建成功",
+      "updated": "Llm Model {{ param }} 更新成功",
+      "deleted": "Llm Model {{ param }} 删除成功",
+      "delete": {
+        "question": "你确定要删除 Llm Model {{ id }} 吗？"
+      },
+      "detail": {
+        "title": "Llm Model"
+      },
+      "id": "ID",
+      "name": "Name",
+      "provider": "Provider",
+      "contextWindow": "Context Window",
+      "active": "Active"
+    }
+  }
+}

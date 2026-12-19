@@ -1,0 +1,37 @@
+# JHipster generated (inside app/)
+app/node_modules/
+app/target/
+app/build/
+app/.gradle/
+app/*.iml
+
+# Maven wrapper cache
+app/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend build output (source in src/main/webapp is committed)
+app/.angular/
+
+# Test reports
+app/target/
+app/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/settings.json
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+.devcontainer/watchdog.log
+
+# Node (if ever at root)
+node_modules/
+
+# Env
+.env
+.env.local

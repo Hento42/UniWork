@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (llmModel(); as llmModelRef) {
+      <div>
+        <h2 data-cy="llmModelDetailsHeading"><span jhiTranslate="dbwpApp.llmModel.detail.title">Llm Model</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ llmModelRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.llmModel.name">Name</span></dt>
+          <dd>
+            <span>{{ llmModelRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.llmModel.provider">Provider</span></dt>
+          <dd>
+            <span>{{ llmModelRef.provider }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.llmModel.contextWindow">Context Window</span></dt>
+          <dd>
+            <span>{{ llmModelRef.contextWindow }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.llmModel.active">Active</span></dt>
+          <dd>
+            <span>{{ llmModelRef.active }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/llm-model', llmModelRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

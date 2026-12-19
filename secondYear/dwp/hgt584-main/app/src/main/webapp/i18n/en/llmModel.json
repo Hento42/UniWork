@@ -1,0 +1,27 @@
+{
+  "dbwpApp": {
+    "llmModel": {
+      "home": {
+        "title": "Llm Models",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Llm Model",
+        "createOrEditLabel": "Create or edit a Llm Model",
+        "notFound": "No Llm Models found"
+      },
+      "created": "A new Llm Model is created with identifier {{ param }}",
+      "updated": "A Llm Model is updated with identifier {{ param }}",
+      "deleted": "A Llm Model is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Llm Model {{ id }}?"
+      },
+      "detail": {
+        "title": "Llm Model"
+      },
+      "id": "ID",
+      "name": "Name",
+      "provider": "Provider",
+      "contextWindow": "Context Window",
+      "active": "Active"
+    }
+  }
+}

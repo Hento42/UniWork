@@ -1,0 +1,51 @@
+/** A model a conversation can use. */
+entity LlmModel {
+    name String required unique maxlength(100)
+    provider String required maxlength(100)
+    contextWindow Integer required min(1)
+    active Boolean required
+}
+
+/** One chat thread. */
+entity Conversation {
+  title String required minlength(1) maxlength(200)
+  startedAt Instant required
+  archived Boolean required
+  pinned Boolean
+}
+
+/** One turn in a thread. `sequence` keeps the turns in order. */
+entity Message {
+  sequence Integer required min(0)
+  content String required maxlength(20000)
+  sentAt Instant required
+  role MessageRole required
+}
+
+enum MessageRole{
+    USER
+    ASSISTANT
+    SYSTEM
+    TOOL
+}
+
+
+relationship ManyToOne{
+    Message{conversation(title) required} to Conversation
+    Conversation{model(name) required} to LlmModel
+    Conversation{owner(login) required} to User with builtInEntity
+}
+
+
+entity UserProfile{
+    displayName String required maxlength(100)
+    bio String maxlength(200)
+}
+
+relationship OneToOne{
+    UserProfile{user(login) required} to User with builtInEntity
+}
+
+paginate Conversation with pagination
+paginate Message with infinite-scroll
+service Conversation with serviceClass

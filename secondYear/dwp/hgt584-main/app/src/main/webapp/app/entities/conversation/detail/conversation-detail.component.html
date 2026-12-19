@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (conversation(); as conversationRef) {
+      <div>
+        <h2 data-cy="conversationDetailsHeading"><span jhiTranslate="dbwpApp.conversation.detail.title">Conversation</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ conversationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.conversation.title">Title</span></dt>
+          <dd>
+            <span>{{ conversationRef.title }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.conversation.startedAt">Started At</span></dt>
+          <dd>
+            <span>{{ conversationRef.startedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.conversation.archived">Archived</span></dt>
+          <dd>
+            <span>{{ conversationRef.archived }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.conversation.pinned">Pinned</span></dt>
+          <dd>
+            <span>{{ conversationRef.pinned }}</span>
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.conversation.model">Model</span></dt>
+          <dd>
+            @if (conversation()!.model) {
+              <div>
+                <a [routerLink]="['/llm-model', conversation()!.model?.id, 'view']">{{ conversationRef.model?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="dbwpApp.conversation.owner">Owner</span></dt>
+          <dd>
+            <span>{{ conversationRef.owner?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/conversation', conversationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

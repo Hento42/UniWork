@@ -1,0 +1,51 @@
+{
+  "name": "JHipster 8.7.3 + PostgreSQL + Neo4j",
+
+  // Prebuilt image: Java 21, PostgreSQL, Neo4j, Node 22 and Docker, built from
+  // .devcontainer/Dockerfile and .github/devcontainer-image/devcontainer.json by the workflow
+  // .github/workflows/devcontainer-image.yml on every change to main.
+  "image": "ghcr.io/uob-dbwp/template-devcontainer:latest",
+
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+
+  "forwardPorts": [8080, 9000, 3001, 5432, 7474, 7687],
+  "portsAttributes": {
+    "8080": { "label": "Spring Boot (JHipster)" },
+    "9000": { "label": "BrowserSync dev server" },
+    "3001": { "label": "BrowserSync UI" },
+    "5432": { "label": "PostgreSQL (native)" },
+    "7474": { "label": "Neo4j Browser (HTTP)" },
+    "7687": { "label": "Neo4j Bolt" }
+  },
+
+
+  "remoteEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    // Load application-dev.yml even when VS Code rebuilds target/classes without Maven filtering.
+    "SPRING_PROFILES_ACTIVE": "dev"
+  },
+
+  "postCreateCommand": "bash .devcontainer/postCreate.sh",
+  "postStartCommand": "bash .devcontainer/postStart.sh",
+  "waitFor": "postCreateCommand",
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "redhat.vscode-yaml",
+        "qwenlm.qwen-code-vscode-ide-companion",
+        "jhipster-ide.jdl"
+      ],
+      "settings": {
+        "java.dependency.enableDependencyCheckup": false
+      }
+    }
+  }
+}
