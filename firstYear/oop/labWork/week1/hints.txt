@@ -1,0 +1,10 @@
+cd - back to home
+cd dir - go to dir
+cd .. - one level up
+cd - - return to previous directory
+pwd - print working directory
+ls - list files in directory
+
+
+new class - arithmetic
+implement two numbers and output result of all four ops
